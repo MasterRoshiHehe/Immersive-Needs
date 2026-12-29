@@ -1,10 +1,15 @@
 # Changelog
 
+## 0.1.8
+
+- Her stomach can growl when she is hungry. The sound is not included, add your own.
+- The setting `pass_out` is gone.
+
 ## 0.1.7
 
 First public version.
 
-- She no longer falls over backwards when a bar is empty. Not played yet.
+- She no longer falls over backwards when a bar is empty.
 
 ## Before that
 

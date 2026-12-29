@@ -26,8 +26,10 @@ return {
 	weak_stamina = true,
 	-- Weak: standing still, she looks worn out, and ill when it gets very low
 	show_in_body = true,
-	-- Not used at the moment: kept for falling asleep in a later version
-	pass_out = true,
+	-- Hungry: her stomach growls now and then. The sound is not included: put your own stomach.wav in scripts/immersive_needs
+	stomach_sound = true,
+	-- How loud it is, in percent (the game's own volume settings don't change it)
+	stomach_volume = 70, -- 0 to 200
 	-- Empty: she slowly loses health
 	lose_health = true,
 	-- Empty: she can die of it (false: her health stops at 40 percent)

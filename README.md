@@ -18,6 +18,7 @@ and drinks are what helps.
 - **Two bars** in the style of the game's own, right under health, stamina and focus. They come up with the game's bars on a tap of D-pad
   down, and when a need turns bad. Otherwise they stay away.
 - **Below 33 %** she is out of breath sooner and recovers slower. Standing still for a while, she looks worn out.
+- **Her stomach growls** when she is hungry, if you add a sound for it. See Settings.
 - **Below 10 %** she looks ill.
 - **Empty**, she slowly loses health and can die: after 23 game hours without food, or 7.7 without water.
 - Move and she leaves the pose by herself. Her upper body can carry it on for a moment while she walks. Any button ends that.
@@ -47,12 +48,15 @@ To remove it, delete `scripts\immersive_needs.luau`, the folder `scripts\immersi
 All of them are in `scripts\lib\immersive_needs_settings.luau`, with an explanation at each line. Save the file and the mod reloads at once.
 You can switch off each need, the poses, the weak breath, the health loss or only the dying, change the hours, and move the bars.
 
+**Stomach sound:** no sound is included. Put your own short one in `scripts\immersive_needs` as `stomach.wav`, one channel is best. `stomach_volume` sets
+how loud it is, `stomach_sound = false` turns it off. The game's own volume settings don't change it.
+
 **End** keeps the bars on the screen, and End again lets them go.
 
 ## For other mods
 
 ```lua
-local needs = vise.exports.call("immersive_needs.get")   -- { hunger = 80, thirst = 55, version = "0.1.7" }, or nil while it is off
+local needs = vise.exports.call("immersive_needs.get")   -- { hunger = 80, thirst = 55, version = "0.1.8" }, or nil while it is off
 vise.exports.call("immersive_needs.add", 20, 0)          -- hunger, thirst; shows the bars
 local busy = vise.exports.call("immersive_needs.posing") -- true while she is in one of its poses
 ```
@@ -62,7 +66,7 @@ Wrap the calls in `pcall`, so your mod also works without this one.
 ## Good to know
 
 - **State:** the bars, the drinking and the poses work in game, and the log of a long run shows hunger and thirst falling at the set speed.
-  0.1.7 itself has not been played yet. Dying of it is not confirmed in play.
+  Dying of it is not confirmed in play.
 - If a weather or time mod makes the clock run faster at night, she also gets hungry faster at night.
 - Now and then the game doesn't let her out of a pose by itself. After 4 seconds the mod ends it.
 - It writes what it does to `vise.log`, on lines with `immersive_needs:`. A food it doesn't know is written there with its code.
@@ -95,7 +99,7 @@ The version is the one it is played with. Others may work too. Close the game be
 - [Immersive Keep Outfit](https://github.com/MasterRoshiHehe/Immersive-Keep-Outfit): she keeps her outfit after loading and after missions
 - [Immersive Hair Growth](https://github.com/MasterRoshiHehe/Immersive-Hair-Growth): hair that grows with time
 - [Immersive Gym Training](https://github.com/MasterRoshiHehe/Immersive-Gym-Training): each exercise trains its own muscles
-- [Immersive Showers](https://github.com/MasterRoshiHehe/Immersive-Showers): a free camera in the shower, and a towel afterwards
+- [Immersive Showers](https://github.com/MasterRoshiHehe/Immersive-Showers): a free camera in the shower, her own spoken lines, and a towel afterwards
 - [Immersive Shop Hours](https://github.com/MasterRoshiHehe/Immersive-Shop-Hours): shops close at night
 - [Immersive Mod Wheel](https://github.com/MasterRoshiHehe/Immersive-Mod-Wheel): a MODS tab in the game's own wheel
 - [Immersive Skate](https://github.com/MasterRoshiHehe/Immersive-Skate): Skate 3 skateboarding, with the board as a weapon too

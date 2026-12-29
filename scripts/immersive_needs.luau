@@ -1,10 +1,10 @@
 --!nonstrict
--- Immersive Needs 0.1.7 for VISE 1.2.1 (Leonida 1.0.2.1), stage 1: hunger and thirst.
+-- Immersive Needs 0.1.8 for VISE 1.2.1 (Leonida 1.0.2.1), stage 1: hunger and thirst.
 -- Settings: lib/immersive_needs_settings.luau (or the phone). Food: lib/immersive_needs_food.luau.
 -- HELD, look_at_hand, follow_eating and follow_stamina follow the code of the mod Faim et soif: not under MIT, see LICENSE.
 -- NEVER call ENTITY::_GET_HELD_ITEM_USES: it closed the game.
 
-local VERSION = "0.1.7" -- 0.1.7: she no longer falls over when a bar is empty
+local VERSION = "0.1.8" -- 0.1.8: her stomach growls when she is hungry
 local S = require("immersive_needs_settings") :: any
 local FOOD = require("immersive_needs_food") :: any
 
@@ -25,6 +25,7 @@ local STAMINA_COST, STAMINA_SLOW = 0.5, 0.5
 local STILL_S = 12           -- standing still this long before a pose
 local POSE_AGAIN_S = 90
 local CARRY_S = 20           -- the upper body goes on this long while she walks
+local GROWL_S, GROWL_LOW_S = { 180, 300 }, { 80, 140 } -- seconds between growls: hungry, very hungry
 local LEAVE_S = 4             -- the game gets this long to end a pose by itself
 local AWAKE_RATE = 2           -- the clock never runs faster than this many game minutes a second by itself
 local LASTS = { hunger = 23, thirst = 7.7 } -- hours on the game's clock from full health to dead once this one is empty; both together add up
@@ -539,6 +540,25 @@ local function follow_pose(ped, s, mission)
 	end
 end
 
+-- ------------------------------------------------------------------ her stomach
+-- Once soon after she gets hungry, then now and then. play_at without a listener plays centred, and unlike play it
+-- never cuts off another script's sound.
+local growl_wait = nil
+local function follow_stomach(s)
+	if not ON.hunger or need.hunger >= LOW or S.stomach_sound ~= true then
+		growl_wait = nil
+		return
+	end
+	local every = if need.hunger <= VERY_LOW then GROWL_LOW_S else GROWL_S
+	growl_wait = math.min(growl_wait or 5 + 15 * math.random(), every[2]) - s
+	if growl_wait > 0 or eating then
+		return
+	end
+	growl_wait = every[1] + (every[2] - every[1]) * math.random()
+	local id = ask(vise.audio, "play_at", "immersive_needs/stomach.wav", 0, 0, 0, { volume = num("stomach_volume", 70, 0, 200) / 100 })
+	log(string.format("stomach growls: hunger %d, sound %s", need.hunger, if type(id) == "number" then "plays" else "does NOT play"))
+end
+
 -- ------------------------------------------------------------------ breath and health
 local stam_before = nil
 local function follow_stamina(ped)
@@ -704,6 +724,7 @@ vise.on_tick(function(dt)
 	follow_effort(ped, s)
 	drain(minutes)
 	follow_stamina(ped)
+	follow_stomach(s)
 	follow_health(ped, minutes)
 	save_wait += s
 	if save_wait >= 30 then
