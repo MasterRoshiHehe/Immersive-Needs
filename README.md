@@ -71,6 +71,15 @@ Wrap the calls in `pcall`, so your mod also works without this one.
 
 `tests/` runs in VISE's own mod tester, outside the game. `tools/gen_food.py` makes the food list.
 
+## Settings for mods by others
+
+The version is the one it is played with. Others may work too. Close the game before you change an `.ini`.
+
+| Mod | What happens | Settings |
+|---|---|---|
+| [Dynamic Weather & Seasons](https://github.com/kGierek/dynamic-weather-seasons) (0.9.2) | Hunger and thirst follow the game's clock. If a weather or time mod makes the nights run faster, she gets hungry faster at night. | If it is too fast, raise `hunger_hours` and `thirst_hours` in `scripts\lib\immersive_needs_settings.luau` |
+| Faim et soif and other hunger mods | They do the same job. | **Take them out** |
+
 ## Works together with
 
 - **[Open RaceMenu Port](https://github.com/MasterRoshiHehe/Open-RaceMenu-Port)**: The hunger and thirst bars stay away while the menu is open. Optional.
