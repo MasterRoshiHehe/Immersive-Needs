@@ -1,6 +1,8 @@
 The MIT licence below does not cover HELD, look_at_hand, follow_eating and follow_stamina in scripts/immersive_needs.luau. They follow the
 code of the mod "Faim et soif" and belong to its author. No licence is given for them.
 
+Nor does it cover scripts/immersive_needs/stomach.wav, an open-source sound effect made by someone else.
+
 MIT License
 
 Copyright (c) 2026 MasterRoshiHehe

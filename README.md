@@ -18,7 +18,7 @@ and drinks are what helps.
 - **Two bars** in the style of the game's own, right under health, stamina and focus. They come up with the game's bars on a tap of D-pad
   down, and when a need turns bad. Otherwise they stay away.
 - **Below 33 %** she is out of breath sooner and recovers slower. Standing still for a while, she looks worn out.
-- **Her stomach growls** when she is hungry, if you add a sound for it. See Settings.
+- **Her stomach growls** when she is hungry.
 - **Below 10 %** she looks ill.
 - **Empty**, she slowly loses health and can die: after 23 game hours without food, or 7.7 without water.
 - Move and she leaves the pose by herself. Her upper body can carry it on for a moment while she walks. Any button ends that.
@@ -48,7 +48,7 @@ To remove it, delete `scripts\immersive_needs.luau`, the folder `scripts\immersi
 All of them are in `scripts\lib\immersive_needs_settings.luau`, with an explanation at each line. Save the file and the mod reloads at once.
 You can switch off each need, the poses, the weak breath, the health loss or only the dying, change the hours, and move the bars.
 
-**Stomach sound:** no sound is included. Put your own short one in `scripts\immersive_needs` as `stomach.wav`, one channel is best. `stomach_volume` sets
+**Stomach sound:** it is `scripts\immersive_needs\stomach.wav`. Swap in your own short one if you like, one channel is best. `stomach_volume` sets
 how loud it is, `stomach_sound = false` turns it off. The game's own volume settings don't change it.
 
 **End** keeps the bars on the screen, and End again lets them go.
@@ -56,7 +56,7 @@ how loud it is, `stomach_sound = false` turns it off. The game's own volume sett
 ## For other mods
 
 ```lua
-local needs = vise.exports.call("immersive_needs.get")   -- { hunger = 80, thirst = 55, version = "0.1.8" }, or nil while it is off
+local needs = vise.exports.call("immersive_needs.get")   -- { hunger = 80, thirst = 55, version = "0.1.9" }, or nil while it is off
 vise.exports.call("immersive_needs.add", 20, 0)          -- hunger, thirst; shows the bars
 local busy = vise.exports.call("immersive_needs.posing") -- true while she is in one of its poses
 ```
@@ -108,6 +108,7 @@ The version is the one it is played with. Others may work too. Close the game be
 
 ## Credits
 
+- **Stomach sound**: an open-source sound effect by someone else, trimmed to one channel. It is not covered by the MIT licence below.
 - **letilav0**: [VISE](https://github.com/letilav0/VISE).
 - **shyncf-source**: [gta6-runtime-hashes](https://github.com/shyncf-source/gta6-runtime-hashes), the codes and names of the food and drinks.
 - **Faim et soif**: the counting of bites and sips and the way low needs drain stamina follow its code. Its author is not known to us and
@@ -117,4 +118,4 @@ The version is the one it is played with. Others may work too. Close the game be
 ## Licence
 
 The parts that follow Faim et soif belong to its author, and no licence is given for them: `HELD`, `look_at_hand`, `follow_eating` and
-`follow_stamina` in `scripts/immersive_needs.luau`. Everything else is MIT, see [LICENSE](LICENSE).
+`follow_stamina` in `scripts/immersive_needs.luau`. The sound `stomach.wav` is not under MIT either. Everything else is MIT, see [LICENSE](LICENSE).

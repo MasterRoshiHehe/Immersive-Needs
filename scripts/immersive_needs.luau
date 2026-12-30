@@ -1,10 +1,10 @@
 --!nonstrict
--- Immersive Needs 0.1.8 for VISE 1.2.1 (Leonida 1.0.2.1), stage 1: hunger and thirst.
+-- Immersive Needs 0.1.9 for VISE 1.2.1 (Leonida 1.0.2.1), stage 1: hunger and thirst.
 -- Settings: lib/immersive_needs_settings.luau (or the phone). Food: lib/immersive_needs_food.luau.
 -- HELD, look_at_hand, follow_eating and follow_stamina follow the code of the mod Faim et soif: not under MIT, see LICENSE.
 -- NEVER call ENTITY::_GET_HELD_ITEM_USES: it closed the game.
 
-local VERSION = "0.1.8" -- 0.1.8: her stomach growls when she is hungry
+local VERSION = "0.1.9" -- 0.1.8: her stomach growls when she is hungry
 local S = require("immersive_needs_settings") :: any
 local FOOD = require("immersive_needs_food") :: any
 

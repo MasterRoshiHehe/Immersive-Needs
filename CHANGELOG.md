@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9
+
+- The stomach growl sound is now in the download.
+
 ## 0.1.8
 
 - Her stomach can growl when she is hungry. The sound is not included, add your own.

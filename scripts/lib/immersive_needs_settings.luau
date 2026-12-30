@@ -26,7 +26,7 @@ return {
 	weak_stamina = true,
 	-- Weak: standing still, she looks worn out, and ill when it gets very low
 	show_in_body = true,
-	-- Hungry: her stomach growls now and then. The sound is not included: put your own stomach.wav in scripts/immersive_needs
+	-- Hungry: her stomach growls now and then. The sound is scripts/immersive_needs/stomach.wav, swap it for another if you like
 	stomach_sound = true,
 	-- How loud it is, in percent (the game's own volume settings don't change it)
 	stomach_volume = 70, -- 0 to 200
